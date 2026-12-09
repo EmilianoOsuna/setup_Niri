@@ -1,0 +1,133 @@
+# Noctalia v5 — config.toml
+# Look "glassy" con la paleta sacada del wallpaper. Referencia completa de opciones:
+#   https://github.com/noctalia-dev/noctalia-shell
+# Validar:  noctalia config validate
+# Se hot-reloadea solo al guardar.
+
+[shell]
+corner_radius_scale = 1.0
+font_family         = "JetBrainsMono Nerd Font"
+polkit_agent        = true
+password_style      = "random"
+
+[shell.screen_corners]
+enabled = true
+size    = 16
+
+[shell.animation]
+enabled = true
+speed   = 1.0
+
+[shell.shadow]
+direction = "center"
+alpha     = 0.55
+
+# ── El aspecto glassy ─────────────────────────────────────────────────────────
+
+[shell.panel]
+transparency_mode = "glass"
+borders           = true
+shadow            = true
+clipboard_placement = "attached"
+launcher_placement  = "attached"
+
+[backdrop]
+enabled        = true
+blur_intensity = 0.5
+tint_intensity = 0.3
+
+# ── Lockscreen: mismos valores que el de 4.7 ─────────────────────────────────
+# El 4.7 desenfocaba la imagen del wallpaper directamente (MultiEffect sobre el
+# Image), no una captura del escritorio; por eso blurred_desktop = false.
+[lockscreen]
+enabled         = true
+blur_intensity  = 0.5
+tint_intensity  = 0.2                          # sube el contraste del visualizer sobre el wallpaper
+blurred_desktop = false
+wallpaper       = ""                           # "" = usa el wallpaper activo, como 4.7
+
+# ── Idle: apagado de pantalla / lock / suspend ───────────────────────────────
+# Daemon integrado de Noctalia; no hace falta swayidle ni hypridle.
+# Las tres etapas venían deshabilitadas de fábrica.
+[idle]
+behavior_order          = ["lock", "screen-off", "lock-and-suspend"]
+pre_action_fade_seconds = 2.0
+
+    [idle.behavior.lock]                       # 10 min → bloquea
+    enabled = true
+    action  = "lock"
+    timeout = 600.0
+
+    [idle.behavior.screen-off]                 # 11 min → apaga la pantalla
+    enabled = true
+    action  = "screen_off"
+    timeout = 660.0
+
+    [idle.behavior.lock-and-suspend]           # 30 min → suspende
+    enabled = true
+    action  = "lock_and_suspend"
+    timeout = 1800.0
+
+[bar.main]
+background_opacity = 0.55
+shadow             = true
+# Widgets de v5 tal cual vienen — son los que te gustaron.
+# Para reordenarlos, edita estas tres listas:
+start  = ["launcher", "wallpaper", "workspaces"]
+center = ["clock"]
+end    = ["media", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+
+# ── Paleta automática desde el wallpaper ──────────────────────────────────────
+
+[theme]
+mode             = "dark"
+source           = "wallpaper"
+wallpaper_scheme = "m3-content"
+builtin          = "Tokyo-Night"               # fallback; v4: predefinedScheme = "Tokyo Night"
+
+# ── Templates: propagar la paleta a otras apps ────────────────────────────────
+# Equivalente v5 de los activeTemplates de v4 (settings.json).
+# `noctalia theme --list-templates` lista los ids disponibles.
+
+[theme.templates]
+enable_builtin_templates   = true
+builtin_ids                = ["niri", "kitty", "btop", "gtk3", "gtk4", "qt"]
+enable_community_templates = true
+community_ids              = ["vscode", "fuzzel", "yazi", "zathura"]
+
+# ── Wallpaper ─────────────────────────────────────────────────────────────────
+
+[wallpaper]
+enabled             = true
+directory           = "~/Pictures/Wallpapers"
+fill_mode           = "crop"
+transition          = ["zoom"]
+transition_duration = 1500
+edge_smoothness     = 0.0
+
+[wallpaper.default]
+path = "~/Pictures/Wallpapers/4.png"
+
+[wallpaper.automation]
+enabled          = false
+interval_seconds = 300
+order            = "random"
+recursive        = true
+
+[dock]
+enabled       = true
+auto_hide     = true     # se esconde y aparece al pegar el cursor abajo
+auto_hide_reveal_delay_ms = 100   # default 250
+reserve_space = false    # no le quita espacio a las ventanas
+show_dots     = true     # puntito bajo las apps abiertas, como en mac
+pinned        = ["org.gnome.Nautilus", "kitty"]
+
+# ── Esquinas activas ──────────────────────────────────────────────────────────
+[hot_corners]
+enabled = true
+
+    [hot_corners.bottom_left]
+    command = "noctalia msg session lock"
+
+    [hot_corners.top_right]
+    action = "launcher"

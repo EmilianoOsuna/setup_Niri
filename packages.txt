@@ -1,0 +1,38 @@
+# Lo que está en los repos se instala con pacman; lo demás, del AUR (paru/yay).
+
+# Escritorio
+niri
+noctalia
+xwayland-satellite
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+gammastep
+brightnessctl
+playerctl
+wireplumber
+
+# Terminal
+kitty
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+starship
+fzf
+eza
+neovim
+fastfetch
+yazi
+btop
+nautilus
+
+# Fuentes y temas
+ttf-jetbrains-mono-nerd
+ttf-liberation
+noto-fonts-emoji
+redhat-fonts
+adw-gtk-theme
+yaru-icon-theme
+
+# Login
+sddm
+sddm-silent-theme

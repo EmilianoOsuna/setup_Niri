@@ -1,0 +1,18 @@
+# Lista blanca: solo se sube lo que se nombra aquí.
+/*
+!/.gitignore
+!/README.md
+!/install.sh
+!/packages.txt
+!/config/
+!/home/
+!/sddm/
+!/wallpapers/
+
+# Por si acaso cae algo así en las carpetas permitidas.
+*.bak*
+*cookie*
+*secret*
+*token*
+.env*
+settings.toml
