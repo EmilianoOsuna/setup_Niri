@@ -4,7 +4,17 @@ Escritorio Wayland con [niri](https://github.com/YaLTeR/niri) (tiling con scroll
 
 ## Instalar
 
-Requisitos: una distro basada en Arch (CachyOS, Arch, EndeavourOS) y `paru` o `yay` para los paquetes del AUR.
+Funciona en cualquier distro basada en Arch, pero **CachyOS es la más fácil**:
+
+| Distro | Qué cambia |
+|---|---|
+| **CachyOS** (recomendada) | `noctalia` y `niri` vienen en sus repos y ya trae `paru`. Funciona tal cual. |
+| **EndeavourOS** | Ya trae `yay`. `noctalia` se instala desde el AUR como `noctalia-git` y se compila, así que tarda más. |
+| **Arch puro** | Primero hay que instalar `paru` o `yay` a mano. Fuera de eso, es igual que EndeavourOS. |
+
+- `noctalia-git` es la versión en desarrollo. La config se probó con la de CachyOS; en la de desarrollo quizá alguna opción cambie y haya que ajustarla.
+- No necesitas ningún escritorio previo: basta una instalación base con un usuario que tenga `sudo`. Si ya tienes GNOME o KDE, niri aparece como una sesión más en el login.
+- Con NVIDIA, CachyOS instala el driver solo.
 
 ```sh
 git clone https://github.com/EmilianoOsuna/setup_Niri.git ~/setup_Niri
